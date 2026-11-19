@@ -1,5 +1,3 @@
-#!/usr/bin/env python
-
 import qpe_toolbox.estimation as qpe
 from qpe_toolbox.circuit import count_gates_by_qb, make_circ
 from qpe_toolbox.hamiltonian import do_dmrg, heisenberg_hamiltonian
@@ -21,7 +19,3 @@ def test_count():
     )
     count = count_gates_by_qb(traces["gates_count"])
     assert count == {"1qb": 540, "2qb": 199, "3+qb": 108}
-
-
-if __name__ == "__main__":
-    test_count()

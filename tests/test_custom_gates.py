@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 
 from qpe_toolbox.circuit import su4swap_gate_param_gen
@@ -20,7 +18,3 @@ def test_su4swap_close_to_identity():
         assert deviation < 10 * scale
         assert deviation < previous
         previous = deviation
-
-
-if __name__ == "__main__":
-    test_su4swap_close_to_identity()

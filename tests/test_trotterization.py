@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import pytest
 import quimb as qu
@@ -60,10 +58,3 @@ def test_exp_pauli_string_unsorted_qubits():
     for term in [(0.3, "XZ", [0]), (0.3, "XZ", [1, 1]), (0.3, "XZ", [1, 3])]:
         with pytest.raises(ValueError):
             exp_Pauli_string_as_MPO(term, 0.7, 3)
-
-
-if __name__ == "__main__":
-    test_trotter_invalid_order_raises()
-    test_exp_pauli_string_unsorted_qubits()
-    test_trotter_order_accuracy_ranking()
-    test_trotter_order4_scaling()

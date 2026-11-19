@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import importlib.metadata
 import pkgutil
 import subprocess
@@ -65,11 +63,3 @@ def test_unknown_attribute_raises():
     ) as err:
         _ = qpe_toolbox.does_not_exist
     assert err.value.name == "does_not_exist"
-
-
-if __name__ == "__main__":
-    test_version()
-    test_package_contains_submodules()
-    test_dir_exposes_public_api()
-    test_subpackages_loaded_lazily()
-    test_unknown_attribute_raises()

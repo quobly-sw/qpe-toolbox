@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import os
 import pathlib
 import subprocess
@@ -31,8 +29,3 @@ def test_example_runs(example):
         check=False,
     )
     assert result.returncode == 0
-
-
-if __name__ == "__main__":
-    for ex in EXAMPLES:
-        test_example_runs(ex)

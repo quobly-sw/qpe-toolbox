@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import pytest
 
 import qpe_toolbox.estimation as qpe
@@ -20,8 +18,3 @@ def test_walk_qpe(m_ph):
     delta_e = qpe.estimate_lcu_error(m_ph, E0, lmb)
 
     assert abs(E0 - energy) < delta_e
-
-
-if __name__ == "__main__":
-    test_walk_qpe(1)
-    test_walk_qpe(2)

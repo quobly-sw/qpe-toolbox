@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import quimb.tensor as qtn
 
@@ -138,13 +136,3 @@ def test_controlled_walk():
 
 ###############################################################################
 #### run the tests
-if __name__ == "__main__":
-    # run
-    test_L_mps()
-    test_prepare_mpo()
-
-    test_slct_reflection()
-    test_slct_gates_comp_basis()
-    test_select_gates_Lpsi()
-
-    test_RL()

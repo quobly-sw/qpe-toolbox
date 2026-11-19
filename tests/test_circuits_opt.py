@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import pytest
 import quimb as qu
@@ -56,9 +54,3 @@ def test_svd_optimal_gate_update_is_unitary():
     tn_fit(psi, qtn.MPS_rand_state(4, 2, seed=42), tags="SU4SWAP", steps=5)
     for gate in psi.select_tensors("SU4SWAP"):
         assert _is_unitary(gate, gate.inds)
-
-
-if __name__ == "__main__":
-    test_tn_fit()
-    test_tn_fit_rejects_non_gate_tensors()
-    test_svd_optimal_gate_update_is_unitary()

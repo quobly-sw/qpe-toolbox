@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import numpy as np
 import quimb.tensor as qtn
 
@@ -44,9 +43,3 @@ def test_hadamard_test_shots():
     # statistical error scales as 1 / sqrt(n_shots)
     assert abs(X - np.cos(phi)) < 5 / np.sqrt(n_shots)
     assert abs(Y - np.sin(phi)) < 5 / np.sqrt(n_shots)
-
-
-if __name__ == "__main__":
-    test_hadamard_test_phase_gate()
-    test_hadamard_test_single_gate()
-    test_hadamard_test_shots()

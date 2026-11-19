@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import pytest
 import quimb.tensor as qtn
@@ -187,12 +185,3 @@ def test_controlled_mpo_guards():
 
 
 # run
-if __name__ == "__main__":
-    test_kronmps()
-    test_kronmpos()
-    test_state_preparation_mpo()
-    test_kron_weird_shapes()
-    test_add_cqubit_mpo()
-    test_controlled_mpo()
-    test_controlled_mpo_interior_control()
-    test_controlled_mpo_guards()

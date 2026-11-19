@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import quimb.tensor as qtn
 from scipy.linalg import dft
@@ -35,8 +33,3 @@ def test_gate_count():
         assert c1 == m
         assert c2 == int(m * (m - 1) / 2)
         assert c == int(m + m * (m - 1) / 2)
-
-
-if __name__ == "__main__":
-    test_qft()
-    test_gate_count()

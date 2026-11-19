@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import quimb.tensor as qtn
 import scipy
@@ -73,8 +71,3 @@ def test_hartree_fock_ionizedH2():
     for b in np.ravel(mf.mo_occ):
         str_HF += str(int(b))
     check_hf(mol, hf_mode, str_HF)
-
-
-if __name__ == "__main__":
-    test_hartree_fock_H2()
-    test_hartree_fock_ionizedH2()
