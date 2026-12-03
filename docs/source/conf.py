@@ -3,8 +3,6 @@
 # For the full list of built-in configuration values, see the documentation:
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
-# -- Project information -----------------------------------------------------
-# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 import ast
 import os
 import tomllib
@@ -13,7 +11,7 @@ import sphinx.util.logging
 
 # design: entirely rely on ast to find version, modules and link lines
 # the package is never imported
-# recover project metadata from pyproject intead of duplicating it.
+# recover project metadata from pyproject instead of duplicating it.
 
 # -- Source tree access -------------------------------------------------------
 # conf.py is docs/source/conf.py, so the repository root sits three levels up.
@@ -57,6 +55,9 @@ def _bound_names(node):
         return [node.target.id]
     return []
 
+
+# -- Project information -----------------------------------------------------
+# https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 project = "QPE Toolbox"
 project_copyright = "2025-%Y, Quobly and Foxconn"
