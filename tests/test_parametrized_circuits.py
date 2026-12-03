@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import autoray
 import numpy as np
 import pytest
@@ -194,17 +192,3 @@ def test_ansatz_circuit_sym_gate_round():
     # gate_round != 0 skips the initial X layer applied at gate_round == 0
     circ = ansatz_circuit_sym(2, 1, gate_round=1, rng=np.random.default_rng(42))
     assert all(g.label != "X" for g in circ.gates)
-
-
-if __name__ == "__main__":
-    test_ansatz_circuit()
-    test_ansatz_circuit_su4()
-    test_ansatz_circuit_sym()
-    test_ansatz_circuit_opt()
-    test_one_qubit_layer()
-    test_two_qubit_nn_layer()
-    test_two_qubit_rand_layer()
-    test_generate_brickwall_circuit()
-    test_generate_rand_circuit()
-    test_ansatz_circuits_with_psi0()
-    test_ansatz_circuit_sym_gate_round()

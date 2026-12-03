@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import quimb.tensor as qtn
 import scipy.linalg
@@ -171,13 +169,3 @@ def test_rpe_update_theta_matches_bruteforce():
 
             theta_fast = rpe_update_theta(phi_m, theta_ref, m)
             assert angular_distance(theta_fast, theta_brute) < 1e-12
-
-
-if __name__ == "__main__":
-    test_rpe()
-    test_rpe_trotter()
-    test_rpe_seed_deterministic()
-    test_rpe_two_stage_composes()
-    test_rpe_control_free_matches_hadamard_test()
-    test_rpe_shot_noise_scales_with_n_shots()
-    test_rpe_update_theta_matches_bruteforce()

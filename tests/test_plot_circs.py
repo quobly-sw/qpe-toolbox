@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import os
 
 os.environ["MPLBACKEND"] = "Agg"
@@ -115,10 +113,3 @@ def test_draw_expval_layer_labels():
     assert _label_order(fig, circ.N, "A") == expected
     assert _label_order(fig, circ.N, "B") == expected
     plt.close(fig)
-
-
-if __name__ == "__main__":
-    test_drawings()
-    test_draw_expval_single_qubit_innermost()
-    test_draw_layered_circuit_labels()
-    test_draw_expval_layer_labels()

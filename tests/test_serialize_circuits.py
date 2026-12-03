@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-
-import pathlib
-import tempfile
 from collections import Counter
 
 import numpy as np
@@ -131,15 +127,3 @@ def test_sample_quimb_qiskit():
     diff_count = sum(abs(count_qiskit[k] - count_quimb[k]) for k in keys)
 
     assert diff_count / num_samples / len(keys) < tol
-
-
-if __name__ == "__main__":
-    for _test in (
-        test_load_qasm_round_trip,
-        test_load_qasm_with_rounds,
-        test_load_qasm_min_layout,
-        test_build_save_load_quimb,
-    ):
-        with tempfile.TemporaryDirectory() as _d:
-            _test(pathlib.Path(_d))
-    test_sample_quimb_qiskit()

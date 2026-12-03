@@ -1,8 +1,6 @@
-#!/usr/bin/env python3
 import contextlib
 import json
 import os
-import tempfile
 
 import numpy as np
 import quimb.tensor as qtn
@@ -109,11 +107,3 @@ def test_gate_list_matches_circuit():
     circuit_dict = serialize_from_quimb_Circuit(traces["circuit"])
     gates_dict = serialize_from_quimb_gates(circ.N, gates_list)
     assert circuit_dict == gates_dict
-
-
-if __name__ == "__main__":
-    test_qpe()
-    test_qpe_with_e_const()
-    with tempfile.TemporaryDirectory() as _tmp_dir:
-        test_resource_analysis(_tmp_dir)
-    test_gate_list_matches_circuit()

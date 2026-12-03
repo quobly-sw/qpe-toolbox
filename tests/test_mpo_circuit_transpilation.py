@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 import quimb.tensor as qtn
 
@@ -62,9 +60,3 @@ def test_optimized_gates_keep_index_order():
     )
     for tag, inds in gate_inds.items():
         assert cost_tn[tag].inds == inds
-
-
-if __name__ == "__main__":
-    test_transpile_mpo_to_circuit_converges_to_identity()
-    test_transpile_mpo_to_circuit_multi_sweep()
-    test_optimized_gates_keep_index_order()

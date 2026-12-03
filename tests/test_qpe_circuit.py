@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import numpy as np
 import quimb.tensor as qtn
 
@@ -144,12 +143,3 @@ def test_add_gate_controls():
     controlled = add_gate_controls([g], [0])
     assert len(list(controlled)) == 1
     assert list(controlled) == []
-
-
-if __name__ == "__main__":
-    test_qpe_circuit_phase_gate()
-    test_qpe_circuit_global_phase()
-    test_qpe_circuit_non_squaring()
-    test_qpe_gates_lazy()
-    test_qpe_gates_matches_qpe_circuit()
-    test_add_gate_controls()

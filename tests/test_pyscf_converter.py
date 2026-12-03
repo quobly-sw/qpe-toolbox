@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 import numpy as np
 from openfermion.transforms import jordan_wigner
 from pyscf import gto, scf
@@ -125,9 +123,3 @@ def test_get_integrals_uhf_cas_full_space():
     # the CAS integrals feed the documented make_fermionic_hamiltonian_uhf path
     fermionic_operator = make_fermionic_hamiltonian_uhf(ecore, hpq_cas, hpqrs_cas)
     jordan_wigner(fermionic_operator)
-
-
-if __name__ == "__main__":
-    test_basics_H2()
-    test_get_integrals_rhf_cas_full_space()
-    test_get_integrals_uhf_cas_full_space()
