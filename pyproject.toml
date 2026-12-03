@@ -151,7 +151,7 @@ build-backend = "hatchling.build"
     "default::DeprecationWarning",
     "default::PendingDeprecationWarning",
     "default::FutureWarning",
-    "ignore:Implicitly cleaning up:ResourceWarning:tempfile",  # workaround for pyscf
+    "ignore:Implicitly cleaning up <_TemporaryFileWrapper:ResourceWarning:tempfile",  # workaround for pyscf
   ]
 
   [tool.ruff]
