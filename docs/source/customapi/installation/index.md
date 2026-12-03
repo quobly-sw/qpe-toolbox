@@ -39,7 +39,7 @@ Installing from sources gives access to our [tutorials](../tutorials/index.md) w
 This is the recommended installation method. We provide a `uv.lock` file and use it to run our examples as part of our test suite, therefore this setup is expected to work on any supported platform.
 ```bash
 # clone the project
-git clone git@github.com:quobly-sw/qpe-toolbox.git && cd qpe-toolbox
+git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
 
 # start jupyter to run examples
 uv run --locked jupyter lab --notebook-dir=examples/
@@ -49,7 +49,7 @@ uv run --locked jupyter lab --notebook-dir=examples/
 Installing with `pixi` allows to use the MKL as a backend for BLAS/LAPACK, which may provide a speed-up compared to NumPy openblas default.
 ```bash
 # clone the project
-git clone git@github.com:quobly-sw/qpe-toolbox.git && cd qpe-toolbox
+git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
 
 # start jupyter to run examples
 pixi run --environment=dev jupyter lab --notebook-dir=examples/
@@ -60,7 +60,7 @@ Installing development dependencies with `pip` requires `pip >= 25.1` (for [PEP 
 
 ```bash
 # clone the project
-git clone git@github.com:quobly-sw/qpe-toolbox.git && cd qpe-toolbox
+git clone git@github.com:Quobly/qpe-toolbox.git && cd qpe-toolbox
 
 # Create a virtual environment
 python3 -m venv .venv --prompt qpe-toolbox
