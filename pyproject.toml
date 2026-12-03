@@ -62,7 +62,7 @@ recommended = [
 ]
 
   [project.urls]
-  Documentation = "https://quobly.github.io/qpe-toolbox"
+  Documentation = "https://qpe-toolbox.quobly.io"
   Homepage   = "https://github.com/Quobly/qpe-toolbox"
   Repository = "https://github.com/Quobly/qpe-toolbox"
 

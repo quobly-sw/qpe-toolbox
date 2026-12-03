@@ -1,6 +1,6 @@
 # Welcome to QPE Toolbox's documentation!
 
-[![Doc](https://img.shields.io/badge/Doc-dev-green.svg)](https://quobly.github.io/qpe-toolbox)
+[![Doc](https://img.shields.io/badge/Doc-dev-green.svg)](https://qpe-toolbox.quobly.io)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Tests](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml/badge.svg)](https://github.com/Quobly/qpe-toolbox/actions/workflows/pytest_action.yaml)
 [![PyPI](https://img.shields.io/pypi/v/qpe-toolbox?color=teal)](https://pypi.org/project/qpe-toolbox)
@@ -10,9 +10,9 @@
 Python package for compiling and simulating Quantum Phase Estimation (QPE)
 circuits, combining quantum chemistry with tensor-network methods.
 The code is hosted on [GitHub](https://github.com/Quobly/qpe-toolbox),
-and docs are available on [GitHub Pages](https://quobly.github.io/qpe-toolbox).
+and docs are available on [GitHub Pages](https://qpe-toolbox.quobly.io).
 
-See our [overview presentation](https://quobly.github.io/qpe-toolbox/_static/2512_toolbox_deepdive.pdf)
+See our [overview presentation](https://qpe-toolbox.quobly.io/_static/2512_toolbox_deepdive.pdf)
 for the motivation and philosophy behind the toolbox.
 
 Built on the tensor-network library [`quimb`](https://github.com/jcmgray/quimb), it provides:

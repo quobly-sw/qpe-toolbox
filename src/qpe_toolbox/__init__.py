@@ -10,7 +10,7 @@
 QPE Toolbox: A Quantum Phase Estimation Toolbox.
 
 Documentation is available in the docstrings and online
-at https://quobly.github.io/qpe-toolbox/
+at https://qpe-toolbox.quobly.io/
 
 Subpackages are loaded lazily on first attribute access.
 
