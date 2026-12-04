@@ -122,6 +122,6 @@ and this project adheres to [Effort-based versioning](https://jacobtomlinson.dev
 - Full test suite with ≥ 70 % branch coverage.
 - CI/CD workflows for testing and PyPI publishing.
 
-[Unreleased]: https://github.com/quobly-sw/qpe-toolbox/compare/v1.1.0...HEAD
-[1.1.0]: https://github.com/quobly-sw/qpe-toolbox/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/quobly-sw/qpe-toolbox/releases/tag/v1.0.0
+[Unreleased]: https://github.com/Quobly/qpe-toolbox/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/Quobly/qpe-toolbox/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/Quobly/qpe-toolbox/releases/tag/v1.0.0

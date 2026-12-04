@@ -62,9 +62,9 @@ recommended = [
 ]
 
   [project.urls]
-  Documentation = "https://quobly-sw.github.io/qpe-toolbox"
-  Homepage   = "https://github.com/quobly-sw/qpe-toolbox"
-  Repository = "https://github.com/quobly-sw/qpe-toolbox"
+  Documentation = "https://qpe-toolbox.quobly.io"
+  Homepage   = "https://github.com/Quobly/qpe-toolbox"
+  Repository = "https://github.com/Quobly/qpe-toolbox"
 
 [dependency-groups]
 jupytext = ["jupytext>=1.18.1"]
