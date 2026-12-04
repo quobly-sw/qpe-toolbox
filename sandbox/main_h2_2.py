@@ -9,20 +9,6 @@ from pyscf_driver import PySCFDriver, get_interaction_operator, get_quimb_hamilt
 from qpe_toolbox.hamiltonian import Hamiltonian
 
 # ---------------------------------------------------------------------------
-# Problem / run configuration
-# ---------------------------------------------------------------------------
-GEOMETRY = [("H", (0, 0, 0)), ("H", (0, 0, 0.7414))]
-BASIS = "sto-3g"
-
-PENALTY = 10.0  # particle-number penalty strength
-N_TARGET = 2  # target electron number
-K_STATE = 2  # RPE |k> state
-RAND_NOISE = 0.1  # noise added to the initial state
-
-DMRG_KW = {"max_sweeps": 16, "tol": 1e-8, "bond_dims": 100, "verbosity": 0}
-
-
-# ---------------------------------------------------------------------------
 # Number operators
 # ---------------------------------------------------------------------------
 def get_orbital_number_operator(i, n_qubits):
@@ -103,7 +89,7 @@ def expectation(mps, mpo):
 
 def build_problem(geometry, basis):
     driver = PySCFDriver(geometry, basis, charge=0, multiplicity=1, verbose=1)
-    driver.apply_symmetry_shift(method="L-BFGS-B", tol=1e-10)
+    #driver.apply_symmetry_shift(method="L-BFGS-B", tol=1e-10)
     molecule = driver.get_molecular_data()
     op = get_interaction_operator(
         molecule, n_active_electrons=None, n_active_orbitals=None
@@ -119,7 +105,7 @@ def solve_dmrg(mpo, **kw):
     return dmrg.state
 
 
-def prepare_initial_state(psi_gs, psi_es, n_qubits, noise=RAND_NOISE):
+def prepare_initial_state(psi_gs, psi_es, n_qubits, noise):
     """( |gs> + |es> ) / sqrt(2) + small random perturbation, normalised."""
     psi = (psi_gs + psi_es) / np.sqrt(2)
     psi = psi + noise * qtn.MPS_rand_state(n_qubits, 1)
@@ -130,47 +116,52 @@ def prepare_initial_state(psi_gs, psi_es, n_qubits, noise=RAND_NOISE):
 # main
 # ---------------------------------------------------------------------------
 def main():
-    n_qubits, mat_H = build_problem(GEOMETRY, BASIS)
-    e_const = float(np.real(mat_H.e_const))
-    print(f"\nn_qubits = {n_qubits}")
+    geometry = [("H", (0, 0, 0)), ("H", (0, 0, 0.7414))]
+    basis = "sto-3g"
+    n_target = 2
+    penalty = 10.0
+    noise = 0.1
+    k_state = 2
+    dmrg_kw = {"max_sweeps": 16, "tol": 1e-8, "bond_dims": 100, "verbosity": 0}
 
+    n_qubits, mat_H = build_problem(geometry, basis)
     mpo_H = mat_H.to_mpo()
     mpo_N = get_number_operator(n_qubits).to_mpo()
     mpo_pen = (
         mpo_H
-        + PENALTY * get_number_minus_target_squared_terms(n_qubits, N_TARGET).to_mpo()
+        + penalty * get_number_minus_target_squared_terms(n_qubits, n_target).to_mpo()
     )
 
+    e_const = np.real(mat_H.e_const)
+
     # --- Ground state in the N = N_TARGET sector ---------------------------
-    psi_gs = solve_dmrg(mpo_pen, **DMRG_KW)
+    psi_gs = solve_dmrg(mpo_pen, **dmrg_kw)
     e0 = expectation(psi_gs, mpo_H)
     print(f"DMRG0 energy = {e0:.12f} (with nuclear repulsion {e0 + e_const:.12f})")
     print(f"<N> = {expectation(psi_gs, mpo_N):.6f}\n")
 
     # --- First excited state: orthogonalise against the ground state ------
     mpo_gs = psi_gs.partial_trace_to_mpo(keep=list(range(n_qubits)))
-    psi_es = solve_dmrg(mpo_pen + PENALTY * mpo_gs, **DMRG_KW)
+    psi_es = solve_dmrg(mpo_pen + penalty * mpo_gs, **dmrg_kw)
     e1 = expectation(psi_es, mpo_H)
     print(f"DMRG1 energy = {e1:.12f} (with nuclear repulsion {e1 + e_const:.12f})")
     print(f"<N> = {expectation(psi_es, mpo_N):.6f}\n")
 
-    # --- LCU decomposition ------------------------------------------------
+    # --- LCU ---
     lcu = LCU.from_hamiltonian(mat_H)
     print(
-        f"LCU: norm1 = {lcu.norm1}, nbit_aux = {lcu.nbit_aux}, "
+        f"norm1 = {lcu.norm1}, nbit_aux = {lcu.nbit_aux}, "
         f"nbit_sys = {lcu.nbit_sys}, n_term = {lcu.n_term}"
     )
 
-    # --- State preparation and RPE ----------------------------------------
-    psi_init = prepare_initial_state(psi_gs, psi_es, n_qubits)
-    print(f"Overlap <GS|psi_init> = {(psi_gs.H & psi_init).contract()}")
+    # --- RPE on prepared state ---
+    psi_0 = prepare_initial_state(psi_gs, psi_es, n_qubits, noise)
+    print("Overlap <GS|psi_0> =", (psi_gs.H & psi_0).contract())
 
-    rpe_config = RPEConfig(n_repetitions=6, n_shots=0, verbosity=1)
-    theta_rpe = run_rmpe_lcu(lcu, rpe_config, psi_init, k_state=K_STATE)
-    energy_rpe = lcu.norm1 * np.cos(theta_rpe)
-    energy_rpe = np.sort(energy_rpe, axis=1)
+    rpe_config = RPEConfig(n_repetitions=5, n_shots=0, verbosity=1)
+    theta_rpe = run_rmpe_lcu(lcu, rpe_config, psi_0, k_state=k_state)
+    energy_rpe = np.sort(lcu.norm1 * np.cos(theta_rpe), axis=1)
     print(energy_rpe)
-
 
 if __name__ == "__main__":
     main()
